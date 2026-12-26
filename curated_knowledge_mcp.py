@@ -1,7 +1,7 @@
 """Thin MCP stdio wrapper for the Curated Knowledge Pack API (stdlib only).
 
 Exposes:
-  - curated_search(specialty, query, max_chars=1400, top_k=5)
+  - curated_search(specialty, query, max_chars=18000, top_k=5)
   - curated_specialties()
   - curated_health()
 
@@ -47,8 +47,8 @@ TOOLS: list[dict[str, Any]] = [
                 },
                 "max_chars": {
                     "type": "integer",
-                    "description": "Maximum total characters returned (default 1400, hard max 6000).",
-                    "default": 1400,
+                    "description": "Maximum total characters returned (default 18000, hard max 60000).",
+                    "default": 18000,
                 },
                 "top_k": {
                     "type": "integer",
@@ -145,7 +145,7 @@ def _call_tool(name: str, args: dict[str, Any], *, base_url: str, api_key: str) 
         query = str(args.get("query") or "").strip()
         if not specialty or not query:
             raise ValueError("Both 'specialty' and 'query' are required.")
-        max_chars = max(0, min(int(args.get("max_chars", 1400)), 6000))
+        max_chars = max(0, min(int(args.get("max_chars", 18000)), 60000))
         top_k = max(1, min(int(args.get("top_k", 5)), 20))
         return _api_request(
             base_url,

@@ -60,7 +60,7 @@ Query (needs your API key):
 curl -s https://paper-plot-clarity-limitations.trycloudflare.com/v1/query \
   -H "Authorization: Bearer $CURATED_API_KEY" \
   -H "Content-Type: application/json" \
-  -d "{\"specialty\":\"rust\",\"query\":\"Send and Sync trait thread safety\",\"max_chars\":1400,\"top_k\":5}"
+  -d "{\"specialty\":\"rust\",\"query\":\"Send and Sync trait thread safety\",\"max_chars\":18000,\"top_k\":5}"
 ```
 
 On Windows PowerShell, use `curl.exe` and pass the JSON body in a way that preserves quotes, or call the same URL from Python.
@@ -120,7 +120,7 @@ Send `"opt_in": false` to opt back out. Read the current setting with `GET /v1/a
 
 `curated_knowledge_mcp.py` is a stdlib-only MCP stdio server. It exposes:
 
-- `curated_search(specialty, query, max_chars=1400, top_k=5)`
+- `curated_search(specialty, query, max_chars=18000, top_k=5)`
 - `curated_specialties()`
 - `curated_health()`
 - `curated_feedback(...)` only when `CURATED_FEEDBACK_OPT_IN=1`
